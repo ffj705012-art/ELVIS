@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Para ELVIS VELÁZQUEZ 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh;
+    font-family:'Playfair Display', serif;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#4A154B,#6A1B9A,#8E24AA,#AB47BC,#CE93D8);
+    background-size:400% 400%;
+    animation:bgAnimate 12s ease infinite;
+  }
+  @keyframes bgAnimate{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* Corazones flotantes de fondo */
+  .hearts-float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .hearts-float span{
+    position:absolute;
+    color:rgba(255,255,255,.3);
+    font-size:24px;
+    animation:floatHeart 10s linear infinite;
+  }
+  @keyframes floatHeart{
+    0%{transform:translateY(100vh) rotate(0);opacity:0}
+    10%{opacity:1}
+    90%{opacity:1}
+    100%{transform:translateY(-100px) rotate(360deg);opacity:0}
+  }
+
+  /* Contenedor del libro */
+  .book{
+    position:relative;z-index:10;
+    width:92%;max-width:420px;
+    perspective:1500px;
+  }
+  .book-cover{
+    background:linear-gradient(145deg,#fff8fb,#ffe6f2);
+    border-radius:24px;
+    padding:0;
+    box-shadow:
+      0 0 0 2px rgba(183,28,28,.3),
+      0 25px 60px rgba(0,0,0,.35),
+      inset 0 0 40px rgba(255,182,193,.2);
+    position:relative;
+    overflow:hidden;
+  }
+  .book-cover::before{
+    content:'';
+    position:absolute;left:24px;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,#c62828,#ef5350,#c62828);
+    border-radius:2px;box-shadow:0 0 10px rgba(198,40,40,.4);
+  }
+
+  /* Páginas */
+  .pages{position:relative;min-height:600px;padding:30px 30px 30px 50px}
+  .page{
+    position:absolute;inset:0;
+    padding:30px 30px 30px 50px;
+    opacity:0;
+    transition:all .6s ease;
+    transform:translateX(20px);
+    pointer-events:none;
+  }
+  .page.active{
+    opacity:1;
+    transform:translateX(0);
+    pointer-events:auto;
+  }
+
+  /* Decoración esquinas */
+  .corner{position:absolute;font-size:28px;color:#c62828;opacity:.6}
+  .tl{top:15px;left:40px}
+  .tr{top:15px;right:15px}
+  .bl{bottom:15px;left:40px}
+  .br{bottom:15px;right:15px}
+
+  /* Textos */
+  h1{
+    font-family:'Dancing Script', cursive;
+    font-size:32px;
+    color:#b71c1c;
+    text-align:center;
+    margin-bottom:10px;
+    text-shadow:2px 2px 4px rgba(0,0,0,.1);
+  }
+  h2{
+    font-family:'Dancing Script', cursive;
+    font-size:22px;
+    color:#880e4f;
+    text-align:center;
+    margin-bottom:20px;
+  }
+  .content{
+    font-size:16px;
+    line-height:1.9;
+    color:#4a0033;
+    text-align:center;
+    font-weight:500;
+  }
+  .content p{margin-bottom:15px}
+  .name-big{
+    font-family:'Dancing Script', cursive;
+    font-size:36px;
+    color:#b71c1c;
+    text-align:center;
+    margin:20px 0;
+    font-weight:700;
+  }
+  .heart-divider{
+    text-align:center;
+    font-size:24px;
+    margin:20px 0;
+    color:#e91e63;
+  }
+  .date{
+    text-align:right;
+    font-size:13px;
+    color:#880e4f;
+    margin-top:30px;
+    font-style:italic;
+  }
+
+  /* Botones de navegación */
+  .nav-buttons{
+    position:absolute;bottom:25px;left:50%;transform:translateX(-50%);
+    display:flex;gap:20px;z-index:20;
+  }
+  .nav-btn{
+    padding:12px 24px;
+    border-radius:50px;
+    border:none;
+    background:linear-gradient(135deg,#c62828,#e91e63);
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 6px 20px rgba(233,30,99,.4);
+    transition:all .3s ease;
+  }
+  .nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(233,30,99,.5)}
+  .nav-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+  /* Número de página */
+  .page-num{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    font-size:14px;color:#880e4f;font-weight:600;
+  }
+</style>
+</head>
+<body>
+
+<!-- Corazones flotantes de fondo -->
+<div class="hearts-float" id="heartsFloat"></div>
+
+<!-- Libro -->
+<div class="book">
+  <div class="book-cover">
+    <div class="pages">
+
+      <!-- PÁGINA 1 - Portada -->
+      <div class="page active" id="page1">
+        <span class="corner tl">❦</span>
+        <span class="corner tr">❦</span>
+        <span class="corner bl">❦</span>
+        <span class="corner br">❦</span>
+        
+        <h1>💖 Para el amor de mi vida 💖</h1>
+        <div class="heart-divider">💕💕💕</div>
+        
+        <div class="name-big">ELVIS<br>VELÁZQUEZ</div>
+        
+        <div class="heart-divider">💍</div>
+        
+        <div class="content">
+          <p>Este libro está escrito con todo mi corazón,<br>para ti, mi amor, mi Elvis.</p>
+          <p>Cada palabra lleva mi cariño,<br>cada página guarda mi amor por ti.</p>
+        </div>
+        
+        <div class="date">Con todo mi amor ❤️</div>
+      </div>
+
+      <!-- PÁGINA 2 -->
+      <div class="page" id="page2">
+        <span class="corner tl">❦</span>
+        <span class="corner tr">❦</span>
+        <span class="corner bl">❦</span>
+        <span class="corner br">❦</span>
+        
+        <h2>💕 Tú eres mi todo 💕</h2>
+        <div class="heart-divider">♥ ♥ ♥</div>
+        
+        <div class="content">
+          <p><strong>Elvis Velázquez,</strong></p>
+          <p>Llegaste a mi vida y todo cambió para bien. Eres mi refugio, mi paz, mi fuerza y mi alegría.</p>
+          <p>En tus brazos encontré el hogar que siempre soñé. En tu mirada, el amor que siempre busqué.</p>
+          <p>Gracias por ser mi compañero, mi mejor amigo, el hombre que amo con toda mi alma.</p>
+        </div>
+      </div>
+
+      <!-- PÁGINA 3 -->
+      <div class="page" id="page3">
+        <span class="corner tl">❦</span>
+        <span class="corner tr">❦</span>
+        <span class="corner bl">❦</span>
+        <span class="corner br">❦</span>
+        
+        <h2>🔥 Mi amor por ti 🔥</h2>
+        <div class="heart-divider">♡ ♡ ♡</div>
+        
+        <div class="content">
+          <p>No hay día en que no agradezca a Dios por ti.</p>
+          <p>Eres fuerte, noble, sincero... eres todo lo que quiero para siempre.</p>
+          <p>Tu nombre, <strong>Elvis Velázquez</strong>, lleva mi felicidad escrita en cada letra.</p>
+          <p>Te amo con la fuerza de mil mares y la ternura de mil rosas.</p>
+        </div>
+      </div>
+
+      <!-- PÁGINA 4 -->
+      <div class="page" id="page4">
+        <span class="corner tl">❦</span>
+        <span class="corner tr">❦</span>
+        <span class="corner bl">❦</span>
+        <span class="corner br">❦</span>
+        
+        <h2>💍 Promesa de amor 💍</h2>
+        <div class="heart-divider">💕💕💕</div>
+        
+        <div class="content">
+          <p>Prometo amarte en los días de sol y en los días de lluvia.</p>
+          <p>Prometo cuidarte, respetarte y caminar siempre a tu lado.</p>
+          <p>Porque tú, <strong>Elvis Velázquez</strong>, eres mi presente, mi futuro y mi eternidad.</p>
+          <p style="font-size:20px;margin-top:25px;">Te amo, hoy y siempre. ❤️</p>
+        </div>
+      </div>
+
+      <!-- PÁGINA 5 - Cierre -->
+      <div class="page" id="page5">
+        <span class="corner tl">❦</span>
+        <span class="corner tr">❦</span>
+        <span class="corner bl">❦</span>
+        <span class="corner br">❦</span>
+        
+        <h2>💖 Para siempre 💖</h2>
+        <div class="heart-divider">💑</div>
+        
+        <div class="name-big">ELVIS VELÁZQUEZ</div>
+        
+        <div class="content">
+          <p>Y al final de todos los días,<br>siempre elegiría a ti.</p>
+          <p>Mil vidas viviría, y en cada una,<br>te volvería a encontrar y te volvería a amar.</p>
+        </div>
+        
+        <div class="heart-divider">❤️💍❤️</div>
+        <div class="date">Para siempre tuya ❤️</div>
+      </div>
+
+    </div>
+
+    <!-- Navegación -->
+    <div class="page-num" id="pageNumber">Página 1 de 5</div>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" onclick="prevPage()" disabled>◀ Atrás</button>
+      <button class="nav-btn" id="nextBtn" onclick="nextPage()">Siguiente ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Generar corazones flotantes de fondo
+const heartsContainer = document.getElementById('heartsFloat');
+const heartsEmoji = ['❤️','💕','💗','💖','💘','💝'];
+for(let i = 0; i < 25; i++){
+  const heart = document.createElement('span');
+  heart.textContent = heartsEmoji[Math.floor(Math.random() * heartsEmoji.length)];
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.animationDelay = Math.random() * 10 + 's';
+  heart.style.animationDuration = (7 + Math.random() * 6) + 's';
+  heartsContainer.appendChild(heart);
+}
+
+// Navegación de páginas
+let currentPage = 1;
+const totalPages = 5;
+
+function updatePage(){
+  // Ocultar todas
+  for(let i = 1; i <= totalPages; i++){
+    document.getElementById('page'+i).classList.remove('active');
+  }
+  // Mostrar la actual
+  document.getElementById('page'+currentPage).classList.add('active');
+  
+  // Actualizar número
+  document.getElementById('pageNumber').textContent = `Página ${currentPage} de ${totalPages}`;
+  
+  // Botones
+  document.getElementById('prevBtn').disabled = currentPage === 1;
+  document.getElementById('nextBtn').textContent = currentPage === totalPages ? '❤️ Fin ❤️' : 'Siguiente ▶';
+}
+
+function nextPage(){
+  if(currentPage < totalPages){
+    currentPage++;
+    updatePage();
+  }
+}
+
+function prevPage(){
+  if(currentPage > 1){
+    currentPage--;
+    updatePage();
+  }
+}
+</script>
+
+</body>
+</html>
